@@ -45,6 +45,8 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "maker" -> result.success(Build.MANUFACTURER)
+                    "version" -> result.success(packageManager.getPackageInfo(packageName, 0).versionName)
+                    "abis" -> result.success(Build.SUPPORTED_ABIS.toList())
                     "settings" -> result.success(openSettings())
                     else -> result.notImplemented()
                 }

@@ -2810,4 +2810,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get openSettings => 'افتح الإعدادات';
+
+  @override
+  String get importOverHint =>
+      'أوقات الدراسة التي مضت غير محدّدة. حدّد ما لم يُنجز منها بعد.';
+
+  @override
+  String get updateTitle => 'يتوفر تحديث';
+
+  @override
+  String updateBody(Object version, Object size) {
+    return 'الإصدار $version جاهز ($size م.ب). يبقى جدولك وملفاتك على هذا الجهاز.';
+  }
+
+  @override
+  String get updateNow => 'تحديث';
+
+  @override
+  String updateDownloading(Object percent) {
+    return 'جارٍ التنزيل… $percent%';
+  }
+
+  @override
+  String get updateOpened =>
+      'أكمل التحديث في نافذة أندرويد. إذا طُلب منك، فاسمح بالتثبيت من هذا التطبيق ثم حاول مجددًا.';
+
+  @override
+  String get updateFailed =>
+      'تعذّر تنزيل التحديث أو فتحه. تحقق من الإنترنت وحاول مجددًا.';
 }

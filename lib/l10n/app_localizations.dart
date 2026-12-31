@@ -4963,6 +4963,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open settings'**
   String get openSettings;
+
+  /// No description provided for @importOverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Study times that have passed are not ticked. Tick any that still have to be done.'**
+  String get importOverHint;
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get updateTitle;
+
+  /// No description provided for @updateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is ready ({size} MB). Your schedule and files stay on this device.'**
+  String updateBody(Object version, Object size);
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {percent}%'**
+  String updateDownloading(Object percent);
+
+  /// No description provided for @updateOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the Android window. If it asks, allow installs from this app, then try again.'**
+  String get updateOpened;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The update couldn\'t be downloaded or opened. Check the internet and try again.'**
+  String get updateFailed;
 }
 
 class _AppLocalizationsDelegate

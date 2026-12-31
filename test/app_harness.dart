@@ -17,6 +17,7 @@ import 'package:study_life_organizer/features/scheduling/ui/import_schedule_scre
 import 'package:study_life_organizer/features/settings/prefs.dart';
 import 'package:study_life_organizer/features/studio/studio_doc.dart';
 import 'package:study_life_organizer/features/timer/timer_controller.dart';
+import 'package:study_life_organizer/features/updates/updater.dart';
 
 import 'helpers.dart';
 
@@ -48,7 +49,7 @@ Future<void> settle(WidgetTester t) async {
   }
 }
 
-Future<void> openApp(WidgetTester t, Map<String, Object> prefs, {bool seeded = true, bool picker = false, bool byHand = false, bool huawei = false, Size size = phone}) async {
+Future<void> openApp(WidgetTester t, Map<String, Object> prefs, {bool seeded = true, bool picker = false, bool byHand = false, bool huawei = false, Updater? updater, Size size = phone}) async {
   t.view.physicalSize = size * 2;
   t.view.devicePixelRatio = 2;
   addTearDown(t.view.reset);
@@ -62,6 +63,7 @@ Future<void> openApp(WidgetTester t, Map<String, Object> prefs, {bool seeded = t
     box = ProviderContainer(overrides: [
       ...o,
       isHuaweiProvider.overrideWith((_) => huawei),
+      if (updater != null) updaterProvider.overrideWithValue(updater),
       if (byHand) aiProvider.overrideWith((ref) => ChatGptHandoff(ref.watch(rootNavigatorProvider))),
       if (picker) schedulePickerProvider.overrideWithValue((_) async => picked),
     ]);

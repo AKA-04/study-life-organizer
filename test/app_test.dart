@@ -9,6 +9,7 @@ import 'package:study_life_organizer/app/theme/app_theme.dart';
 import 'package:study_life_organizer/core/db/database.dart';
 import 'package:study_life_organizer/core/widgets/common.dart';
 import 'package:study_life_organizer/features/ai/ai_client.dart';
+import 'package:study_life_organizer/features/scheduling/domain/schedule_engine.dart' show dateOnly;
 import 'package:study_life_organizer/features/settings/prefs.dart';
 import 'package:study_life_organizer/features/timer/timer_controller.dart';
 import 'helpers.dart';
@@ -383,6 +384,31 @@ void main() {
     await closeApp(t);
   });
 
+  testWidgets('a study plan fills subjects, notes and breaks, and leaves past study unticked', (t) async {
+    await openApp(t, {'language': 'en'}, picker: true);
+    final today = dateOnly(clock.now);
+    String day(int n) => DateTime(today.year, today.month, today.day + n).toIso8601String().substring(0, 10);
+    await pick(t, 'plan.csv', utf8.encode('Date,Start,End,Subject,Task,Break after,Notes\n'
+        '${day(-1)},09:00,10:00,Geology,Old pages,15,\n${day(1)},09:00,10:00,Geology,New pages,15,Round 1\n${day(1)},10:15,11:00,biology,Cells,,\n'));
+    router(t).push('/import-schedule');
+    await settle(t);
+    await t.tap(find.text('Choose a file'));
+    await until(t, find.text('3 entries found'));
+    expect(find.text('This time has already passed'), findsOneWidget);
+    problem(t, 'review');
+    await press(t, 'Add 2 entries');
+    final subjects = await rows(t, () => db.select(db.subjects).get());
+    final geology = subjects.singleWhere((s) => s.name == 'Geology'), biology = subjects.singleWhere((s) => s.name.toLowerCase() == 'biology');
+    expect(geology.color, isNot(biology.color));
+    final tasks = await rows(t, () => db.select(db.tasks).get());
+    final made = tasks.singleWhere((x) => x.title == 'New pages');
+    expect((made.subjectId, made.description, made.breakAfterMin, made.durationMin, made.locked, made.category),
+        (geology.id, 'Round 1', 15, 60, false, 'personalStudy'));
+    expect(tasks.singleWhere((x) => x.title == 'Cells').subjectId, biology.id);
+    expect(tasks.where((x) => x.title == 'Old pages'), isEmpty);
+    await closeApp(t);
+  });
+
   testWidgets('a photo of a timetable is read by AI and an exam becomes a fixed task', (t) async {
     await openApp(t, {'language': 'en'}, picker: true);
     ai.answers['timetable'] = {
@@ -429,7 +455,7 @@ void main() {
     expect(find.textContaining('حُدّد الوقت لموعد آخر'), findsOneWidget);
     await press(t, 'اختيار الأعمدة');
     problem(t, 'columns');
-    expect(find.byType(DropdownButtonFormField<int?>), findsNWidgets(5));
+    expect(find.byType(DropdownButtonFormField<int?>), findsNWidgets(8));
     await closeApp(t);
   });
 

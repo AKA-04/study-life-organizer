@@ -125,6 +125,10 @@ and card pages use two columns from 700.
 ## Importing a timetable
 
 `lib/features/scheduling/import/` reads Excel (.xlsx), CSV and calendar (.ics)
+
+A sheet with a date, a subject and a task column is a study plan: its rows keep
+their subject, notes and break, never turn into weekly classes, and are saved as
+unlocked study tasks, so missed ones can be planned again.
 files on the phone, in a second isolate. PDF, Word and pictures go to the
 `timetable` job of the server function. Both give `ClassDraft`s, which the user
 corrects and ticks in `ImportScheduleScreen`; only then are weekly classes saved

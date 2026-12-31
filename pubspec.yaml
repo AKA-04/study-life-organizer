@@ -1,7 +1,7 @@
 name: study_life_organizer
 description: Study planner, focus timer and daily organiser in Arabic and English.
 publish_to: 'none'
-version: 0.1.0
+version: 0.1.1+2
 
 environment:
   sdk: ^3.10.4

@@ -19,6 +19,8 @@ import '../features/scheduling/ui/review_sheet.dart';
 import '../features/settings/prefs.dart';
 import '../features/timer/timer_controller.dart';
 import '../features/timer/ui/timer_shapes.dart';
+import '../features/updates/update_dialog.dart';
+import '../features/updates/updater.dart';
 import 'localization.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
@@ -41,6 +43,7 @@ class _StudyLifeAppState extends ConsumerState<StudyLifeApp>
   late final _router = buildRouter(ref.read(rootNavigatorProvider));
   Timer? _alarmDelay;
   Timer? _syncDelay;
+  DateTime? _updateCheck;
 
   @override
   void initState() {
@@ -69,6 +72,7 @@ class _StudyLifeAppState extends ConsumerState<StudyLifeApp>
     ref.listenManual(permissionsProvider, (_, _) => _planAlarms());
     ref.read(timerProvider);
     ref.read(cloudProvider.notifier).sync();
+    _checkUpdate();
   }
 
   @override
@@ -87,6 +91,27 @@ class _StudyLifeAppState extends ConsumerState<StudyLifeApp>
     ref.invalidate(permissionsProvider);
     _planAlarms();
     ref.read(cloudProvider.notifier).sync();
+    _checkUpdate();
+  }
+
+  /// At every start, and at most every 6 hours while the app stays open.
+  Future<void> _checkUpdate() async {
+    final now = ref.read(clockProvider)();
+    final last = _updateCheck;
+    if (last != null && now.difference(last) < const Duration(hours: 6)) return;
+    _updateCheck = now;
+    final AppUpdate? found;
+    try {
+      found = await ref.read(updaterProvider).check();
+    } on Exception {
+      // Not worth a message; tried again when the app is next opened.
+      _updateCheck = null;
+      return;
+    }
+    final at = ref.read(rootNavigatorProvider).currentContext;
+    final update = found;
+    if (update == null || !mounted || at == null || !at.mounted) return;
+    await showDialog<void>(context: at, barrierDismissible: false, builder: (_) => UpdateDialog(update));
   }
 
   void _changed() {

@@ -57,7 +57,7 @@ enum _Kind { image, pdf, word, table }
 }
 
 class _Entry {
-  _Entry(this.draft, {required this.known}) : chosen = !known;
+  _Entry(this.draft, {required this.known, bool over = false}) : chosen = !known && !over;
   ClassDraft draft;
   final bool known;
   bool chosen;
@@ -126,7 +126,8 @@ class _ImportScheduleScreenState extends ConsumerState<ImportScheduleScreen> {
         _pick = r.pick;
         _past = r.past;
         _byAi = byAi;
-        _entries = [for (final d in r.drafts) _Entry(d, known: _known(d))];
+        final now = ref.read(clockProvider)();
+        _entries = [for (final d in r.drafts) _Entry(d, known: _known(d), over: d.over(now))];
       });
 
   bool _known(ClassDraft d) {
@@ -244,17 +245,31 @@ class _ImportScheduleScreenState extends ConsumerState<ImportScheduleScreen> {
                   startMin: Value(e.draft.start!),
                   endMin: Value(e.draft.end!)),
         ]);
+        final subjects = {
+          for (final s in await repo.db.select(repo.db.subjects).get())
+            if (!s.deleted) s.name.trim().toLowerCase(): (s.id, s.color),
+        };
         for (final d in ready.map((e) => e.draft).where((d) => d.once)) {
+          final key = d.subject.toLowerCase();
+          if (d.study && !subjects.containsKey(key)) {
+            final id = Repository.newId(), used = subjects.values.map((s) => s.$2).toSet();
+            final color = subjectColors.firstWhere((c) => !used.contains(c), orElse: () => subjectColors[subjects.length % subjectColors.length]);
+            await repo.saveSubject(id: id, name: d.subject, color: color, icon: 'book');
+            subjects[key] = (id, color);
+          }
           final day = dateOnly(d.date!);
           await repo.saveTask(TasksCompanion(
               id: Value(Repository.newId()),
               title: Value(d.title),
-              category: Value(TaskCategory.appointment.name),
+              description: Value(d.notes),
+              subjectId: Value(d.study ? subjects[key]!.$1 : null),
+              breakAfterMin: Value(d.start == null ? 0 : d.breakAfter),
+              category: Value((d.study ? TaskCategory.personalStudy : TaskCategory.appointment).name),
               durationMin: Value(d.start == null ? 60 : d.end! - d.start!),
               startAt: Value(d.start == null ? null : atMinute(day, d.start!)),
               deadline: Value(d.start == null ? DateTime(day.year, day.month, day.day, 23, 59) : null),
-              // Plans must not move an exam.
-              locked: Value(d.start != null)));
+              // Plans must not move an exam. Missed study can be planned again.
+              locked: Value(d.start != null && !d.study)));
         }
       });
     } on Object {
@@ -348,6 +363,7 @@ class _ImportScheduleScreenState extends ConsumerState<ImportScheduleScreen> {
         if (_byAi) l.checkAiFound,
         l.importCheck,
         if (_past > 0) l.importPast(_past),
+        if (entries.any((e) => e.draft.over(now))) l.importOverHint,
         if (entries.any((e) => e.draft.slot.isNotEmpty && e.draft.start == null)) l.importSlots,
       ].join('\n')),
       tools,
@@ -410,6 +426,7 @@ class _EntryCard extends ConsumerWidget {
     ].join(' · ');
     final notes = [
       if (entry.known) l.importKnown,
+      if (d.over(ref.watch(clockProvider)())) l.timePassed,
       if (d.guessedEnd) l.importGuessedEnd,
       if (d.everyOther) l.importEveryOther,
     ];
@@ -424,7 +441,7 @@ class _EntryCard extends ConsumerWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(d.title.isEmpty ? l.titleNeeded : d.title, style: context.text.titleMedium),
-            Text('${d.once ? l.oneTimeTask : l.weeklyClass}${when.isEmpty ? '' : ' · $when'}'),
+            Text('${d.study ? d.subject : d.once ? l.oneTimeTask : l.weeklyClass}${when.isEmpty ? '' : ' · $when'}'),
             if (issue != null) Text(issueText(l, issue!), style: TextStyle(color: context.colors.error)),
             for (final n in notes) Muted(n),
           ]),
@@ -447,6 +464,7 @@ class _ColumnSheet extends StatefulWidget {
 class _ColumnSheetState extends State<_ColumnSheet> {
   late int? _title = widget.pick?.title;
   late int? _day = widget.pick?.day, _start = widget.pick?.start, _end = widget.pick?.end, _room = widget.pick?.room;
+  late int? _subject = widget.pick?.subject, _notes = widget.pick?.notes, _break = widget.pick?.breakAfter;
 
   /// "B: Day, Sunday"
   late final _names = [
@@ -467,6 +485,9 @@ class _ColumnSheetState extends State<_ColumnSheet> {
         (l.startTime, _start, (v) => _start = v),
         (l.endTime, _end, (v) => _end = v),
         (l.room, _room, (v) => _room = v),
+        (l.subject, _subject, (v) => _subject = v),
+        (l.notes, _notes, (v) => _notes = v),
+        (l.breakAfter, _break, (v) => _break = v),
       ])
         Padding(
           padding: const EdgeInsets.only(top: 14),
@@ -485,7 +506,8 @@ class _ColumnSheetState extends State<_ColumnSheet> {
       FilledButton(
           onPressed: ready
               ? () => Navigator.pop(
-                  context, ColumnPick(title: _title!, day: _day, start: _start, end: _end, room: _room, headerRow: widget.pick?.headerRow ?? -1))
+                  context, ColumnPick(title: _title!, day: _day, start: _start, end: _end, room: _room,
+                      subject: _subject, notes: _notes, breakAfter: _break, headerRow: widget.pick?.headerRow ?? -1))
               : null,
           child: Text(l.importApply)),
     ]);

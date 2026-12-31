@@ -25,6 +25,10 @@ is not set up.
 ## Import a timetable you already have
 
 More > Import my schedule. Excel (.xlsx), CSV and calendar (.ics) files are read
+
+A study plan works too: with the columns Date, Start, End, Subject and Task (and,
+if you like, Break after and Notes), every row becomes a study task and missing
+subjects are created. Study times that have passed are listed but not ticked.
 on the phone. PDF, Word (.docx) and photos are read with ChatGPT. Everything
 found is shown first, and only what you tick is added.
 
@@ -132,6 +136,15 @@ password), and optionally the variables `SUPABASE_URL` and
 
 Some devices stop background apps aggressively. If alarms arrive late, exclude
 the app from battery optimisation in the system settings.
+
+### Updates
+
+From version 0.1.1 the app asks GitHub for the latest release when it opens and
+shows a pop-up if there is a newer one. **Update** downloads it and opens
+Android's installer; the first time, Android asks to allow installs from this
+app. Nothing about the user is sent. For this to work, a release needs a tag such
+as `v0.1.2`, a matching `version:` with a higher build number in `pubspec.yaml`,
+and APKs with their original names (`app-arm64-v8a-release.apk`).
 
 ### Huawei tablets (MatePad 11.5)
 

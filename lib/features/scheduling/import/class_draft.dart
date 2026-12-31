@@ -15,6 +15,9 @@ class ClassDraft {
     this.slot = '',
     this.guessedEnd = false,
     this.everyOther = false,
+    this.subject = '',
+    this.notes = '',
+    this.breakAfter = 0,
   });
   final String title;
 
@@ -33,7 +36,15 @@ class ClassDraft {
   /// The file says every two weeks; the app repeats weekly.
   final bool everyOther;
 
+  /// Set when the file is a study plan, with a subject and a task on each row.
+  final String subject, notes;
+  final int breakAfter;
+
   bool get once => date != null;
+  bool get study => once && subject.isNotEmpty;
+
+  /// Whether a study task's time has gone by. It can still be added.
+  bool over(DateTime now) => study && atMinute(dateOnly(date!), end ?? 1440).isBefore(now);
 
   ClassDraft copy({String? title, int? weekdays, int? start, int? end}) => ClassDraft(
       title: title ?? this.title,
@@ -42,12 +53,15 @@ class ClassDraft {
       start: start ?? this.start,
       end: end ?? this.end,
       slot: slot,
-      everyOther: everyOther);
+      everyOther: everyOther,
+      subject: subject,
+      notes: notes,
+      breakAfter: breakAfter);
 
   DraftIssue? issue(DateTime now) {
     if (title.trim().isEmpty) return DraftIssue.title;
     if (!once && weekdays == 0) return DraftIssue.day;
-    if (once && date!.isBefore(dateOnly(now))) return DraftIssue.past;
+    if (once && !study && date!.isBefore(dateOnly(now))) return DraftIssue.past;
     if (start == null || end == null) return once && start == null && end == null ? null : DraftIssue.time;
     return end! <= start! ? DraftIssue.order : null;
   }
@@ -58,16 +72,20 @@ class ClassDraft {
 
 /// Tidies a list of entries: the same class on several days becomes one, dated
 /// lessons that come back every week become a weekly class, and one-time
-/// entries before today are left out and counted.
+/// entries before today are left out and counted. Study plans stay as they are.
 ({List<ClassDraft> drafts, int past}) tidyDrafts(Iterable<ClassDraft> found, DateTime now) {
   final today = dateOnly(now);
   final groups = <String, List<ClassDraft>>{};
+  final out = <ClassDraft>[];
   for (final d in found) {
+    if (d.study) {
+      out.add(d);
+      continue;
+    }
     final day = d.once ? 'd${d.start == null ? d.date : d.date!.weekday}' : 'w';
     (groups['${d.title.toLowerCase()}|$day|${d.start}|${d.end}|${d.slot}'] ??= []).add(d);
   }
   final weekly = <String, ClassDraft>{};
-  final out = <ClassDraft>[];
   var past = 0;
   void addWeekly(ClassDraft d) {
     final key = '${d.title.toLowerCase()}|${d.start}|${d.end}|${d.slot}';
@@ -104,5 +122,5 @@ class ClassDraft {
     final byDay = a.date!.compareTo(b.date!);
     return byDay != 0 ? byDay : order(a.start).compareTo(order(b.start));
   });
-  return (drafts: [...classes, ...out].take(300).toList(), past: past);
+  return (drafts: [...classes, ...out].take(1000).toList(), past: past);
 }

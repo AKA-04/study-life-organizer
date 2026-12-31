@@ -60,7 +60,10 @@ class _ClassSheetState extends ConsumerState<_ClassSheet> {
         start: _start,
         end: _end,
         slot: widget.old.slot,
-        everyOther: _date == null && widget.old.everyOther);
+        everyOther: _date == null && widget.old.everyOther,
+        subject: widget.old.subject,
+        notes: widget.old.notes,
+        breakAfter: widget.old.breakAfter);
     final issue = d.issue(ref.read(clockProvider)());
     // A busy time that is over can still be corrected.
     if (issue != null && (widget.importing || issue != DraftIssue.past)) {

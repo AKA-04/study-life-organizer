@@ -26,9 +26,12 @@ class ScheduleFileException implements Exception {
 
 /// Which column holds what in a sheet with one class per row.
 class ColumnPick {
-  const ColumnPick({required this.title, this.day, this.start, this.end, this.room, this.headerRow = -1});
+  const ColumnPick({required this.title, this.day, this.start, this.end, this.room, this.subject, this.notes, this.breakAfter, this.headerRow = -1});
   final int title;
   final int? day, start, end, room;
+
+  /// Only in study plans.
+  final int? subject, notes, breakAfter;
 
   /// The last row above the data, or -1.
   final int headerRow;
@@ -461,7 +464,22 @@ ColumnPick? _guessColumns(Grid g, DateTime now) {
       if (words.isNotEmpty) texts.add((c, words.length * (words.where((w) => !w.contains(RegExp(r'\d'))).length + .5) / words.length));
     }
   }
-  final used = byName.values.toSet();
+  // A study plan names the subject and, next to it, what to do.
+  int? subject, notes, breakAfter;
+  if (headerRow >= 0) {
+    int? headed(String words) => [
+          for (var c = 0; c < cols; c++)
+            if (RegExp('(^|\\s)(ال)?($words)(\\s|\$)').hasMatch(plain(g[headerRow][c]))) c,
+        ].firstOrNull;
+    final task = headed('task|topic|مهمه|موضوع'), of = headed('subject|ماده');
+    if (task != null && of != null && task != of && byName.containsKey(_Kind.day)) {
+      subject = of;
+      byName[_Kind.title] = task;
+      notes = headed('notes?|details|description|ملاحظات|تفاصيل');
+      breakAfter = headed('break|استراحه');
+    }
+  }
+  final used = {...byName.values, ?subject, ?notes, ?breakAfter};
   int? free(Iterable<int> l) => l.where((c) => !used.contains(c)).firstOrNull;
   texts.sort((a, b) => b.$2.compareTo(a.$2));
   final title = byName[_Kind.title] ?? free(texts.map((t) => t.$1));
@@ -472,7 +490,8 @@ ColumnPick? _guessColumns(Grid g, DateTime now) {
   if (start == null && day == null) return null;
   if (start != null) used.add(start);
   final end = byName[_Kind.end] ?? (byName.containsKey(_Kind.start) ? null : free(times.where((c) => c != day)));
-  return ColumnPick(title: title, day: day, start: start, end: end, room: byName[_Kind.room], headerRow: headerRow);
+  return ColumnPick(title: title, day: day, start: start, end: end, room: byName[_Kind.room],
+      subject: subject, notes: notes, breakAfter: breakAfter, headerRow: headerRow);
 }
 
 List<ClassDraft> _list(Grid g, ColumnPick p, DateTime now, bool h24) {
@@ -525,8 +544,13 @@ List<ClassDraft> _list(Grid g, ColumnPick p, DateTime now, bool h24) {
     final span = from.span == null ? null : (start: from.span!.start, end: to.span?.start ?? from.span!.end);
     final s = span == null ? null : settleSpan(span, h24: h24);
     final room = at(p.room);
+    final subject = _empty(at(p.subject)) ? '' : _short(at(p.subject));
     out.add(ClassDraft(
-        title: _title([title, if (!_empty(room)) room]),
+        // Weekly classes have no subject of their own.
+        title: _title([if (date == null) subject, title, if (!_empty(room)) room]),
+        subject: date == null ? '' : subject,
+        notes: at(p.notes),
+        breakAfter: min(180, int.tryParse(RegExp(r'\d{1,4}').stringMatch(plain(at(p.breakAfter))) ?? '') ?? 0),
         weekdays: date == null ? days : 0,
         date: date,
         start: s?.start,

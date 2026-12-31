@@ -13,8 +13,10 @@
 - [x] Day, week, month and checklist views
 - [x] Planner with weekly commitments, study hours, breaks, daily limit, deadlines
 - [x] Import an existing timetable (Excel, CSV, calendar; PDF, Word and pictures by AI), reminders before classes
-- [ ] Try the import with a real timetable, and the reading of photos with ChatGPT
+- [x] Import tried with a real study plan (Excel, on an emulator)
+- [ ] Try reading a photo of a timetable with ChatGPT
 - [x] Reschedule everything left, one task, a day or a week, with preview and approval
+- [x] Import a study plan with subject, notes and breaks (read back 232 of 232 rows of a real one)
 
 ## Phase 3: Timer and notifications
 - [x] Three shapes and full screen; manual, schedule and Pomodoro modes
@@ -53,4 +55,5 @@
 - [ ] A full walk through the app with TalkBack
 - [ ] Try the microphone, read-aloud and camera on a real phone
 - [x] Release workflow (not yet run on GitHub)
-- [ ] Release signing key, first GitHub release
+- [x] Release signing key, first GitHub release
+- [x] Update pop-up at start, from the GitHub releases

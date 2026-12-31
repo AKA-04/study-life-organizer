@@ -1271,5 +1271,23 @@
   "huaweiBody": "Huawei may close this app in the background and stop its alarms. In Settings, search for \"App launch\", find this app, turn off automatic management and leave all three switches on.",
   "huaweiDone": "I've done this",
   "huaweiCantOpen": "Settings could not be opened. Open them yourself.",
-  "openSettings": "Open settings"
+  "openSettings": "Open settings",
+  "importOverHint": "Study times that have passed are not ticked. Tick any that still have to be done.",
+  "updateTitle": "Update available",
+  "updateBody": "Version {version} is ready ({size} MB). Your schedule and files stay on this device.",
+  "@updateBody": {
+    "placeholders": {
+      "version": {},
+      "size": {}
+    }
+  },
+  "updateNow": "Update",
+  "updateDownloading": "Downloading… {percent}%",
+  "@updateDownloading": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "updateOpened": "Finish in the Android window. If it asks, allow installs from this app, then try again.",
+  "updateFailed": "The update couldn't be downloaded or opened. Check the internet and try again."
 }

@@ -304,6 +304,40 @@ void main() {
     });
   });
 
+  group('study plans', () {
+    const head = 'Date,Weekday,Start,End,Subject,Task,Duration,Break after (min),Notes,Done\n';
+    test('subject, task, notes and break each keep their place', () {
+      final r = read('$head'
+          '2027-01-03,Sunday,09:00,10:00,Geology,Student Book p10–17,1h,15,Round 1,☐\n'
+          '2027-01-04,Monday,17:00,18:15,Biology,مراجعة الوحدة p50–52,1h,,,☐\n'
+          '2027-01-04,Monday,18:15,18:23,Biology,البكتيريا p49,7m 30s,45,exactly 7m 30s,☐\n');
+      expect([for (final d in r.drafts) (d.subject, d.title, d.date!.day, d.start, d.end, d.breakAfter, d.notes)], [
+        ('Geology', 'Student Book p10–17', 3, 540, 600, 15, 'Round 1'),
+        ('Biology', 'مراجعة الوحدة p50–52', 4, 1020, 1095, 0, ''),
+        ('Biology', 'البكتيريا p49', 4, 1095, 1103, 45, 'exactly 7m 30s'),
+      ]);
+      // What is over stays in the list, so nothing disappears.
+      expect([for (final d in r.drafts) d.over(now)], [true, false, false]);
+      expect(r.drafts.map((d) => d.issue(now)), everyElement(isNull));
+      expect(r.past, 0);
+    });
+
+    test('the same task on many days stays a task each day', () {
+      final r = read('$head${[for (var d = 5; d < 10; d++) '2027-01-0$d,,09:00,10:00,Biology,Review,1h,,,'].join('\n')}');
+      expect((r.drafts.length, r.drafts.every((d) => d.study)), (5, true));
+    });
+
+    test('Arabic headings', () {
+      final r = read('التاريخ,من,إلى,المادة,المهمة,استراحة,ملاحظات\n2027-01-05,09:00,10:00,الأحياء,الوراثة,15,ص 94\n');
+      final d = r.drafts.single;
+      expect((d.subject, d.title, d.breakAfter, d.notes), ('الأحياء', 'الوراثة', 15, 'ص 94'));
+    });
+
+    test('weekly rows become classes that name the subject', () {
+      expect(brief(read('Day,Start,End,Subject,Task\nSunday,09:00,10:00,Biology,Lab\n')), ['Biology · Lab 64 540-600']);
+    });
+  });
+
   test('entries say what is missing', () {
     ClassDraft d({String title = 'a', int days = 1, DateTime? date, int? start = 480, int? end = 540}) =>
         ClassDraft(title: title, weekdays: days, date: date, start: start, end: end);

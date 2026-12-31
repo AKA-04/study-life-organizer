@@ -2788,4 +2788,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openSettings => 'Open settings';
+
+  @override
+  String get importOverHint =>
+      'Study times that have passed are not ticked. Tick any that still have to be done.';
+
+  @override
+  String get updateTitle => 'Update available';
+
+  @override
+  String updateBody(Object version, Object size) {
+    return 'Version $version is ready ($size MB). Your schedule and files stay on this device.';
+  }
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String updateDownloading(Object percent) {
+    return 'Downloading… $percent%';
+  }
+
+  @override
+  String get updateOpened =>
+      'Finish in the Android window. If it asks, allow installs from this app, then try again.';
+
+  @override
+  String get updateFailed =>
+      'The update couldn\'t be downloaded or opened. Check the internet and try again.';
 }
