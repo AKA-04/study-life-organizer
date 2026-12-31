@@ -1,0 +1,1275 @@
+{
+  "@@locale": "en",
+  "appName": "Study & Life",
+  "home": "Home",
+  "schedule": "Schedule",
+  "tutor": "AI Tutor",
+  "library": "Library",
+  "progress": "Progress",
+  "more": "More",
+  "settings": "Settings",
+  "account": "Account",
+  "reminders": "Reminders",
+  "focusTimer": "Focus timer",
+  "makePlan": "Plan my tasks",
+  "commitments": "Study hours and busy times",
+  "focusTimerHint": "Pomodoro, your schedule, or any length",
+  "remindersHint": "One-time and repeating alarms",
+  "commitmentsHint": "When you can study and when you can't",
+  "makePlanHint": "Give your tasks a time automatically",
+  "settingsHint": "Language, colours, fonts and more",
+  "accountHint": "Back up and sync between devices",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "apply": "Apply",
+  "allow": "Allow",
+  "undo": "Undo",
+  "clear": "Clear",
+  "discard": "Discard",
+  "none": "None",
+  "off": "Off",
+  "today": "Today",
+  "now": "Now",
+  "next": "Next",
+  "previous": "Previous",
+  "from": "From",
+  "to": "To",
+  "less": "Less",
+  "more_": "More",
+  "listComma": ", ",
+  "day": "Day",
+  "week": "Week",
+  "month": "Month",
+  "checklist": "List",
+  "loadFailed": "This couldn't be loaded",
+  "loadFailedBody": "Close the app and open it again. Your data is still on this device.",
+  "minutesShort": "{m} min",
+  "@minutesShort": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "{h} h",
+  "@hoursShort": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursMinutes": "{h} h {m} min",
+  "@hoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "goodMorning": "Good morning",
+  "goodAfternoon": "Good afternoon",
+  "goodEvening": "Good evening",
+  "nothingToday": "No tasks scheduled today",
+  "doneAndLeft": "{done} done, {left} left",
+  "@doneAndLeft": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "customiseHome": "Customise home",
+  "quickActions": "Quick actions",
+  "nowAndNext": "Now and next",
+  "nothingNext": "Nothing coming up",
+  "until": "Until {time}",
+  "@until": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startsIn": "Starts in {time}",
+  "@startsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySchedule": "Today's schedule",
+  "statistics": "Today's numbers",
+  "studiedToday": "studied today",
+  "focusSessions": "Focus sessions",
+  "tasksFinished": "Tasks finished",
+  "deadlines": "Deadlines",
+  "noDeadlines": "No deadlines",
+  "overdue": "Overdue",
+  "nextAlarm": "Next alarm",
+  "noAlarms": "No alarms set",
+  "startMinutes": "Start {m} min",
+  "@startMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "notifyOffTitle": "Notifications are off",
+  "notifyOffBody": "Without them, alarms and the timer can't reach you when the app is closed.",
+  "exactOffTitle": "Alarms may be late",
+  "exactOffBody": "Android needs your permission to ring at the exact minute.",
+  "catFirstStudy": "First study",
+  "catLecture": "Lecture",
+  "catQuestions": "Solving questions",
+  "catPersonalStudy": "Self-study",
+  "catRevision": "Revision",
+  "catExamPractice": "Exam practice",
+  "catAssignment": "Assignment",
+  "catPersonal": "Personal",
+  "catAppointment": "Appointment",
+  "catHousehold": "Household",
+  "recOnce": "Once",
+  "recHourly": "Hourly",
+  "recDaily": "Daily",
+  "recWeekly": "Weekly",
+  "recMonthly": "Monthly",
+  "addTask": "Add task",
+  "newTask": "New task",
+  "editTask": "Edit task",
+  "title": "Title",
+  "titleNeeded": "Enter a name",
+  "kind": "Type",
+  "subject": "Subject",
+  "lesson": "Lesson",
+  "duration": "Duration",
+  "breakAfter": "Break after",
+  "startTime": "Start time",
+  "notScheduled": "No time set",
+  "findSlot": "Find a free time",
+  "locked": "Locked",
+  "lockedHint": "Planning and rescheduling won't move this task",
+  "deadline": "Deadline",
+  "priority": "Priority",
+  "priorityLow": "Low",
+  "priorityNormal": "Normal",
+  "priorityHigh": "High",
+  "steps": "Steps",
+  "addStep": "Add step",
+  "notes": "Notes",
+  "taskDeleted": "Task deleted",
+  "taskGone": "This task no longer exists",
+  "discardTitle": "Discard changes?",
+  "discardBody": "What you changed on this page won't be saved.",
+  "startTask": "Start",
+  "markDone": "Done",
+  "snooze": "Snooze",
+  "alarmStart": "Time to start",
+  "alarmEnd": "Planned time is over",
+  "reschedule": "Reschedule",
+  "rescheduleMissed": "Missed tasks",
+  "rescheduleDay": "Rest of this day",
+  "rescheduleWeek": "Rest of this week",
+  "dayIsOver": "These days have already passed",
+  "emptyDay": "Nothing on this day",
+  "emptyDayBody": "Add a task, or plan the ones without a time.",
+  "free": "Free",
+  "overloaded": "{time}, over your limit",
+  "@overloaded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "taskCount": "{n, plural, =0{no tasks} =1{1 task} other{{n} tasks}}",
+  "@taskCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "monthHint": "Darker days have more study planned. A flag marks a deadline.",
+  "noTasks": "No tasks yet",
+  "noTasksBody": "Tap + to add your first one.",
+  "reviewChanges": "Review the changes",
+  "reviewChangesHint": "Nothing changes until you apply.",
+  "nothingToChange": "Nothing to change",
+  "whyTooLong": "Longer than any free time in your study hours",
+  "whyNoRoom": "No room in these days",
+  "issueOverlap": "\"{a}\" overlaps \"{b}\"",
+  "@issueOverlap": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "issueDuration": "\"{a}\" has an invalid duration",
+  "@issueDuration": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "issueHours": "\"{a}\" is outside your study hours",
+  "@issueHours": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "issueDeadline": "\"{a}\" ends after its deadline",
+  "@issueDeadline": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "issueCommitment": "\"{a}\" is during \"{b}\"",
+  "@issueCommitment": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "issueOverload": "{day} is over your daily study limit",
+  "@issueOverload": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToPlan": "Every task has a time",
+  "nothingToPlanBody": "Tasks you add without a time will wait here.",
+  "previewPlan": "Preview plan ({n})",
+  "@previewPlan": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planDays": "Days",
+  "orderBy": "Order",
+  "orderMine": "My order",
+  "planRules": "Uses your study hours, skips busy times, keeps breaks, and stays within {max} of study a day.",
+  "@planRules": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "changeHours": "Change study hours",
+  "due": "due {day}",
+  "@due": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "studyHours": "Study hours",
+  "studyHoursHint": "Plans only use these hours.",
+  "dayOff": "Day off",
+  "maxDaily": "Daily study limit",
+  "busyTimes": "Busy times",
+  "busyTimesHint": "School, work or anything else that plans should avoid.",
+  "addCommitment": "Add busy time",
+  "commitmentName": "Name",
+  "pickADay": "Choose at least one day",
+  "endAfterStart": "The end must be after the start",
+  "breakTime": "Break",
+  "focusTime": "Focus",
+  "longBreak": "Long break",
+  "rounds": "Rounds",
+  "pomodoro": "Pomodoro",
+  "mySchedule": "My schedule",
+  "manual": "Manual",
+  "scheduleModeHint": "Runs today's tasks in order with their own durations and breaks.",
+  "durationAndBreak": "{d}, then {b} break",
+  "@durationAndBreak": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "startFromHere": "Start from here",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Resume",
+  "paused": "Paused",
+  "restart": "Restart",
+  "skip": "Skip",
+  "skipBreak": "Skip break",
+  "extendSession": "+5 min",
+  "extendBreak": "+5 min break",
+  "endSession": "End",
+  "endTitle": "End this session?",
+  "endBody": "The time you've done so far is saved.",
+  "readyWhenYouAre": "Ready when you are",
+  "endsAt": "Ends at {time}",
+  "@endsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "upNext": "Next: {name}, {time}",
+  "@upNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerAllDone": "All sessions finished",
+  "sessionSaved": "Your study time was added to Progress.",
+  "newSession": "New session",
+  "breakOver": "Break is over",
+  "sessionOver": "Session is over",
+  "nowRunning": "Now: {name}",
+  "@nowRunning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tapToStart": "Tap to start: {name}",
+  "@tapToStart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "minutesLeft": "{n, plural, =1{1 minute left} other{{n} minutes left}}",
+  "@minutesLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fullScreen": "Full screen",
+  "tapToLeave": "Tap to leave full screen",
+  "timerSettings": "Timer settings",
+  "shapeCircle": "Circle",
+  "shapeVertical": "Vertical",
+  "shapeHorizontal": "Horizontal",
+  "focusColour": "Focus colour",
+  "breakColour": "Break colour",
+  "autoBreak": "Start breaks automatically",
+  "autoNext": "Start the next session automatically",
+  "autoNextHint": "Study time counts even if you walk away",
+  "sound": "Sound",
+  "vibration": "Vibration",
+  "warnBefore": "Warn before the end",
+  "appliesNext": "Sound and automatic starts apply from the next session.",
+  "conflictTitle": "This runs into your next task",
+  "conflictBody": "The extra time reaches \"{name}\". What should happen?",
+  "@conflictBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "conflictKeep": "Keep the schedule as it is",
+  "conflictPush": "Move the following tasks later",
+  "conflictSkipBreak": "Skip the next break",
+  "conflictMoveNext": "Move only the next task",
+  "tutorOffTitle": "The tutor isn't available yet",
+  "tutorOffBody": "It will explain lessons and answer questions once the AI service is connected.",
+  "addSubject": "Add subject",
+  "subjectName": "Subject name",
+  "icon": "Icon",
+  "noSubjects": "No subjects yet",
+  "noSubjectsBody": "Add your subjects, then their lessons, and plan them on your schedule.",
+  "noLessons": "No lessons yet",
+  "noLessonsBody": "Add the lessons you need to study.",
+  "lessonsDone": "{done} of {all} lessons done",
+  "@lessonsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "addLesson": "Add lesson",
+  "lessonTitle": "Lesson name",
+  "chapter": "Chapter or unit",
+  "fromPage": "From page",
+  "toPage": "To page",
+  "pages": "Pages {a}–{b}",
+  "@pages": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "badPages": "Check the page numbers",
+  "planLesson": "Add as task",
+  "deleteSubjectTitle": "Delete \"{name}\"?",
+  "@deleteSubjectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteSubjectBody": "Its lessons are deleted too. Your tasks and recorded study time stay.",
+  "addReminder": "Add reminder",
+  "myReminders": "My reminders",
+  "noReminders": "No reminders yet",
+  "reminderOver": "Finished",
+  "remindMe": "Remind me to",
+  "timePassed": "This time has already passed",
+  "monthlySkips": "Months without day {day} are skipped.",
+  "@monthlySkips": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "scheduleAlarms": "Schedule alarms",
+  "alarmAtStart": "When a task starts",
+  "alarmAtEnd": "When a task's time is over",
+  "alarmAtBreakEnd": "When a break is over",
+  "snoozeLength": "Snooze for",
+  "studyTime": "Study time",
+  "sameAsBefore": "Same as the period before",
+  "moreThanBefore": "{time} more than the period before",
+  "@moreThanBefore": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lessThanBefore": "{time} less than the period before",
+  "@lessThanBefore": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noStatsYet": "Finish a task or a focus session and it will show here.",
+  "tasks": "Tasks",
+  "plannedAndDone": "Scheduled tasks done",
+  "ofTotal": "{a} of {b}",
+  "@ofTotal": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsCompleted": "Completed",
+  "sessionsInterrupted": "Ended early",
+  "averageSession": "Average session",
+  "plannedTime": "Planned time",
+  "actualTime": "Actual time",
+  "bySubject": "By subject",
+  "noSubject": "No subject",
+  "languageAndTime": "Language and time",
+  "language": "Language",
+  "weekStarts": "Week starts on",
+  "clock24": "24-hour clock",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "themeSystem": "Same as device",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "colour": "Colour",
+  "customColour": "Custom colour",
+  "hue": "Hue",
+  "saturation": "Saturation",
+  "lightness": "Lightness",
+  "font": "Font",
+  "fontSystem": "Device font",
+  "textSize": "Text size",
+  "roundedCards": "Rounded cards",
+  "compact": "Compact layout",
+  "defaultDuration": "New task duration",
+  "defaultBreak": "New task break",
+  "myData": "My data",
+  "myDataBody": "Everything is stored on this device. It is only copied to the cloud if you sign in.",
+  "eraseDevice": "Erase data on this device",
+  "eraseTitle": "Erase everything on this device?",
+  "eraseBody": "Tasks, subjects, study history and settings are removed from this device. This can't be undone.",
+  "erase": "Erase",
+  "cloudOffTitle": "Cloud backup isn't set up",
+  "cloudOffBody": "This version of the app works on this device only. Everything else works normally.",
+  "accountWhy": "Sign in to back up your data and use it on more than one device.",
+  "email": "Email",
+  "password": "Password",
+  "badEmail": "Enter a valid email",
+  "passwordShort": "Use at least 8 characters",
+  "signIn": "Sign in",
+  "createAccount": "Create account",
+  "haveAccount": "I already have an account",
+  "noAccount": "Create a new account",
+  "confirmEmail": "Open the link we emailed you, then sign in.",
+  "badLogin": "Wrong email or password",
+  "emailTaken": "This email already has an account",
+  "cloudFailed": "That didn't work. Check your internet and try again.",
+  "signOut": "Sign out",
+  "syncNow": "Sync now",
+  "syncing": "Syncing…",
+  "syncReady": "Not synced yet",
+  "syncedAt": "Synced at {time}",
+  "@syncedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOffline": "Offline. Changes will sync when you're connected.",
+  "syncFailed": "Sync failed. Your data is safe on this device.",
+  "syncOtherAccount": "This device holds another account's data, so nothing was synced. Sign in with that account, or erase this device's data first.",
+  "deleteAccount": "Delete account",
+  "deleteAccountBody": "Your account and its cloud copy are deleted for good. Data on this device stays.",
+  "add": "Add",
+  "addCard": "Add card",
+  "addChosen": "{n, plural, one{Add 1 chosen} other{Add {n} chosen}}",
+  "@addChosen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "addColumn": "Add column",
+  "addExam": "Add exam",
+  "addFiles": "Upload document",
+  "addFirstBox": "Add the first box",
+  "addItem": "Add item",
+  "addNote": "Add note",
+  "addOption": "Add option",
+  "addQuestion": "Add question",
+  "addRevision": "Add revision",
+  "addRow": "Add row",
+  "aiAnswers": "AI answers",
+  "aiBadAnswer": "The AI's answer was incomplete or could not be read. Please try again.",
+  "aiBusy": "The AI service is busy. Wait a minute and try again.",
+  "aiDetail": "Level of detail",
+  "aiLength": "Answer length",
+  "aiLimit": "You reached the AI limit for now. Try again later.",
+  "aiNoCredit": "The AI account has no credit left. Whoever runs this app needs to add some.",
+  "aiNotSetUp": "AI features are not connected in this version of the app. Everything else works without them.",
+  "aiOffTitle": "AI is not available",
+  "aiOffline": "You are offline. AI features need the internet.",
+  "aiReading": "Reading…",
+  "aiRefused": "The AI declined this request. Try wording it differently.",
+  "aiServer": "The AI service had a problem. Please try again.",
+  "aiSignedOut": "Sign in to use AI features. This keeps the AI access safe.",
+  "aiSpeak": "Read answers aloud automatically",
+  "aiTerms": "Subject terms",
+  "aiThinking": "Thinking…",
+  "aiTone": "Tone",
+  "aiTooLong": "This is too much text for one request. Choose fewer pages.",
+  "aiVisual": "Prefer visual explanations",
+  "aiVisualHint": "More tables, lists and diagrams, less plain text",
+  "aiWriting": "Writing…",
+  "alarmDeadline": "Deadline is coming up",
+  "alarmExam": "Exam is coming up",
+  "alarmHabit": "Time for your habit",
+  "alarmRevision": "Revision due today",
+  "all": "All",
+  "allLessons": "All lessons",
+  "answerLanguage": "Answer language",
+  "askAi": "Ask AI",
+  "askAnything": "Ask anything about your studies",
+  "askAnythingBody": "Choose documents under Context to get answers from your own material.",
+  "askTutor": "Ask the tutor",
+  "assignmentsDone": "Assignments finished",
+  "assistant": "AI assistant",
+  "assistantHint": "What should I arrange?",
+  "assistantIntro": "Say what you need in your own words. You see every change before it is made.",
+  "assistantTry1": "Study biology chapter 3 for an hour tomorrow",
+  "assistantTry2": "Remind me to call the dentist on Sunday at 10",
+  "assistantTry3": "Add milk and bread to my shopping list",
+  "attach": "Attach",
+  "attempts": "Attempts",
+  "autoLayout": "Arrange automatically",
+  "back": "Back",
+  "back10": "Back 10 seconds",
+  "badChoice": "Fill in at least two different options and mark the right one.",
+  "badQuestion": "Write the question and its answer.",
+  "before": "Before",
+  "bold": "Bold",
+  "bothSides": "Fill in both sides.",
+  "bulletList": "Bulleted list",
+  "calendar": "Calendar",
+  "calendarHint": "Day, week and month views",
+  "calendarLook": "Calendar",
+  "cantPlay": "This file can't be played",
+  "cantPlayBody": "Try opening it in another app.",
+  "cantShow": "This file can't be shown",
+  "cantUndo": "This can't be undone.",
+  "cardBack": "Back",
+  "cardCount": "{n, plural, =0{No cards} one{1 card} other{{n} cards}}",
+  "@cardCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cardFlat": "Flat",
+  "cardFront": "Front",
+  "cardOutlined": "Outlined",
+  "cardSoft": "Soft shadow",
+  "cardStyle": "Card style",
+  "cardsDue": "{n, plural, one{1 card due} other{{n} cards due}}",
+  "@cardsDue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryColours": "Category colours",
+  "chatContext": "Context",
+  "chatContextHint": "The tutor only sees what you choose here.",
+  "checkAiFound": "Found by AI. Check it before adding.",
+  "checkAnswer": "Check answer",
+  "clearDone": "Remove ticked items",
+  "close": "Close",
+  "collectionHint": "Add documents to a collection from the document's menu.",
+  "collections": "Collections",
+  "colorByCategory": "Colour by category",
+  "colorByCategoryHint": "Off: tasks take their subject's colour",
+  "column": "Column {n}",
+  "@column": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "comparedWithBefore": "Compared with the period before",
+  "confFair": "Fairly well",
+  "confStrong": "Very well",
+  "confWeak": "Not well",
+  "connectedFrom": "Connected from",
+  "continue_": "Continue",
+  "copied": "Copied",
+  "copy": "Copy",
+  "copyingFiles": "Adding files…",
+  "correct": "Correct",
+  "create": "Create",
+  "days": "{n, plural, one{1 day} other{{n} days}}",
+  "@days": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "definition": "Definition",
+  "deleteChatBody": "The whole conversation is deleted.",
+  "deleteExamBody": "Its open revisions are deleted too. Finished ones stay in your reports.",
+  "deleteFileBody": "The file and its text are deleted. Notes and materials made from it stay.",
+  "deleteFolderBody": "The files inside are kept and move one level up.",
+  "deleteHabitBody": "Its history is deleted too.",
+  "deleteListBody": "Everything on the list is deleted.",
+  "deleteNamed": "Delete “{name}”?",
+  "@deleteNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "deleteQuizBody": "Its questions and results are deleted too.",
+  "details": "Details",
+  "doneOf": "{a} of {b} done",
+  "@doneOf": {
+    "placeholders": {
+      "a": {},
+      "b": {}
+    }
+  },
+  "download": "Download",
+  "dueDay": "Due",
+  "dueNow": "Due now",
+  "emptyList": "Nothing on this list yet",
+  "eveningRoutine": "Evening routine",
+  "exam": "Exam",
+  "examLessons": "Lessons in this exam",
+  "examNoLessons": "Choose the lessons this exam covers to see your readiness and make a plan.",
+  "exams": "Exams",
+  "explainMistakes": "Explain my mistakes",
+  "explanation": "Explanation",
+  "exportFailed": "The export did not work. Please try again.",
+  "exportImages": "Export as images",
+  "exportPdf": "Export as PDF",
+  "falseWord": "False",
+  "file": "File",
+  "fileDetails": "File details",
+  "fileGone": "This file is no longer here",
+  "fileTypes": "PDF, images, Word, PowerPoint, audio, video, text",
+  "files": "Files",
+  "filesAdded": "{n, plural, one{1 file added} other{{n} files added}}",
+  "@filesAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filesRefused": "Not added (unknown type, empty or too large): {names}",
+  "@filesRefused": {
+    "placeholders": {
+      "names": {}
+    }
+  },
+  "findLessons": "Find lessons",
+  "findTerms": "Find definitions and formulas",
+  "finish": "Finish",
+  "finishExam": "Finish the exam?",
+  "firstView": "Opens with",
+  "flashcard": "Flashcard",
+  "flashcards": "Flashcards",
+  "floatingOff": "The floating window could not open. Allow picture-in-picture for this app in Android's settings.",
+  "floatingTimer": "Floating timer",
+  "folderCollection": "Collection",
+  "folderExam": "Exam folder",
+  "folderGone": "This folder is no longer here",
+  "folderPlain": "Folder",
+  "folderRevision": "Revision folder",
+  "forExam": "For exam",
+  "formula": "Formula",
+  "formulaHint": "One formula per line, with what each symbol means",
+  "forward10": "Forward 10 seconds",
+  "fromGallery": "From gallery",
+  "fromPhone": "From this device",
+  "gradeAgain": "Again",
+  "gradeEasy": "Easy",
+  "gradeGood": "Good",
+  "gradeHard": "Hard",
+  "habit": "Habit",
+  "habits": "Habits",
+  "heading": "Heading",
+  "heardNothing": "Nothing was heard. Try again.",
+  "high": "High",
+  "highlight": "Highlight",
+  "hourHeight": "Height of an hour",
+  "howMany": "How many",
+  "howWell": "How well do you know it now?",
+  "iWasRight": "I was right",
+  "iWasWrong": "I was wrong",
+  "iconSize": "Icon size",
+  "image": "Image",
+  "inDays": "{n, plural, one{in 1 day} other{in {n} days}}",
+  "@inDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "incorrect": "Incorrect",
+  "isDecision": "This is a decision",
+  "itemGone": "This is no longer here",
+  "langAuto": "Same as my question",
+  "langEgyptian": "Egyptian Arabic",
+  "langGulf": "Gulf Arabic",
+  "langIraqi": "Iraqi Arabic",
+  "langJordanian": "Jordanian Arabic",
+  "langLevantine": "Levantine Arabic",
+  "langMaghrebi": "Maghrebi Arabic",
+  "langMixed": "Arabic and English mixed",
+  "langMsa": "Modern Standard Arabic",
+  "large": "Large",
+  "later": "Later",
+  "learningMaterial": "Learning material",
+  "lessonCount": "{n, plural, =0{No lessons} one{1 lesson} other{{n} lessons}}",
+  "@lessonCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lessons": "Lessons",
+  "lessonsAdded": "{n, plural, one{1 lesson added} other{{n} lessons added}}",
+  "@lessonsAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lifeOrganizer": "Life organizer",
+  "lifeOrganizerHint": "Habits, routines, shopping and other lists",
+  "linkText": "Text on the line",
+  "listOther": "Other",
+  "listProject": "Project",
+  "listShopping": "Shopping",
+  "lists": "Lists",
+  "low": "Low",
+  "madeByAi": "Made by AI",
+  "makeFrom": "Make from",
+  "makeMaterial": "Make study material",
+  "makeMore": "Make more from this",
+  "makeMyself": "Make it myself",
+  "makeQuestions": "Make questions",
+  "makeWhat": "What to make",
+  "makeWithAi": "Make with AI",
+  "mapHint": "Tap a box to edit it, drag to move it, pinch to zoom.",
+  "markOpen": "Mark your answers",
+  "markRight": "Mark as the right answer",
+  "medium": "Medium",
+  "micFailed": "Speech recognition did not work. Try again.",
+  "micOff": "Voice input is off. Allow the microphone for this app in Android's settings.",
+  "mockExam": "Mock exam",
+  "mockHint": "Answers are shown only at the end",
+  "morningRoutine": "Morning routine",
+  "moveTo": "Move to",
+  "myText": "My own text",
+  "newChat": "New chat",
+  "newCollection": "New collection",
+  "newFolder": "New folder",
+  "newList": "New list",
+  "newPlan": "New plan",
+  "noAnswer": "No answer",
+  "noAppToOpen": "No app on this device can open this file.",
+  "noCards": "No cards yet",
+  "noCardsBody": "Write your own or make them from a document.",
+  "noChats": "No chats yet",
+  "noChatsBody": "Ask a question, or attach a document and ask about it.",
+  "noExams": "No exams coming up",
+  "noFiles": "No files yet",
+  "noFilesBody": "Add documents, photos or recordings. They stay on this device and can be searched.",
+  "noHabits": "No habits yet",
+  "noLists": "No lists yet",
+  "noNotes": "No notes yet",
+  "noNotesBody": "Write notes, definitions and formulas here.",
+  "noQuestions": "No questions yet",
+  "noQuestionsBody": "Add your own questions, or make them from a document.",
+  "noQuizzes": "No quizzes yet",
+  "noResults": "Nothing found",
+  "noResultsBody": "Try fewer or different words.",
+  "noRevisions": "No revisions planned",
+  "noRoutine": "Nothing in this routine yet",
+  "noTextBody": "No text was found on this page.",
+  "noVoice": "This device has no voice for this language. Install one in Android's text-to-speech settings.",
+  "noWeak": "No weak topics found",
+  "notAnswered": "Not answered",
+  "notOnPhone": "This file is not on this device",
+  "notOnPhoneCloud": "It was added on another device. Download it to open it.",
+  "notOnPhoneLost": "It was not uploaded yet from the device where it was added.",
+  "notToday": "Not today",
+  "note": "Note",
+  "noteGone": "This note is no longer here",
+  "noteText": "Text",
+  "nothingDue": "Nothing due right now",
+  "nothingHere": "Nothing here yet",
+  "nothingMade": "Nothing made from this yet",
+  "nothingToRead": "There is no text to work with here.",
+  "numberNeeded": "Enter a number.",
+  "openHint": "Open this file in another app to see its original layout.",
+  "openMaterial": "Open material",
+  "openSchedule": "Open schedule",
+  "openSource": "Open source",
+  "openWith": "Open with another app",
+  "optionN": "Option {n}",
+  "@optionN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "options": "Options",
+  "original": "Original",
+  "pageCount": "{n, plural, one{1 page} other{{n} pages}}",
+  "@pageCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pageN": "Page {n}",
+  "@pageN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "pagesRevised": "Pages revised",
+  "pagesStudied": "Pages studied",
+  "passCount": "{n, plural, =0{Not revised yet} one{Revised once} other{Revised {n} times}}",
+  "@passCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "passN": "Round {n}",
+  "@passN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "passes": "Rounds of revision",
+  "past": "Past",
+  "pastExams": "Past exams",
+  "personalNote": "Personal note",
+  "personalise": "Personalization",
+  "personaliseHint": "Colours, fonts, cards, calendar and AI answers",
+  "pickDays": "Choose at least one day.",
+  "pickFailed": "The files could not be opened.",
+  "pickFile": "Choose a file.",
+  "pickKinds": "Choose at least one type of question.",
+  "pickLesson": "Choose a lesson.",
+  "pickSubjectFirst": "Choose a subject first.",
+  "place": "Place",
+  "plannerPicks": "The planner finds a time",
+  "play": "Play",
+  "postpone": "Postpone",
+  "practice": "Practice",
+  "prepPlan": "Preparation plan",
+  "prepPlanBody": "Spreads the lessons over the days before the exam.",
+  "putInSchedule": "Put in my schedule",
+  "qkCalculation": "Calculation",
+  "qkChoice": "Multiple choice",
+  "qkExam": "Exam-style",
+  "qkShort": "Short answer",
+  "qkTrueFalse": "True or false",
+  "quantity": "Quantity",
+  "question": "Question",
+  "questionCount": "{n, plural, =0{No questions} one{1 question} other{{n} questions}}",
+  "@questionCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "questions": "Questions",
+  "quizzes": "Quizzes",
+  "readAgain": "Read again",
+  "readAloud": "Read aloud",
+  "readFailed": "Could not be read",
+  "readFromImage": "Text read from an image. It may contain mistakes.",
+  "readNone": "No text found",
+  "readPageWithAi": "Page {n} is sent to the AI service and its text on this device is replaced.",
+  "@readPageWithAi": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "readPartly": "Some pages have no text",
+  "readWaiting": "Waiting to be read",
+  "readWithAi": "Read with AI",
+  "readiness": "Readiness",
+  "readinessHint": "From lessons studied, rounds revised and quiz results",
+  "readingFile": "Reading… {n}%",
+  "@readingFile": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "remindAt": "Time of these reminders",
+  "reminder": "Reminder",
+  "removeColumn": "Remove column",
+  "removeRow": "Remove row",
+  "rename": "Rename",
+  "replacePlan": "This replaces the revisions of this exam that are still open.",
+  "result": "Result",
+  "resultsShare": "Quiz results",
+  "reviewAll": "Review all",
+  "reviewCards": "Review cards",
+  "reviewDone": "Review finished",
+  "reviewDoneBody": "Cards reviewed: {n}. To see again: {m}.",
+  "@reviewDoneBody": {
+    "placeholders": {
+      "n": {},
+      "m": {}
+    }
+  },
+  "reviewDue": "{n, plural, one{Review 1 due card} other{Review {n} due cards}}",
+  "@reviewDue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviseTitle": "Revise {name}",
+  "@reviseTitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "revisedShare": "Lessons revised",
+  "revisionCenter": "Revision center",
+  "revisionCenterHint": "Exams, revisions, weak topics, cards and quizzes",
+  "revisionHint": "Finishing a revision offers the next one.",
+  "revisions": "Revisions",
+  "revisionsDone": "Revisions finished",
+  "rightAnswer": "Right answer",
+  "saveAndNext": "Save and add another",
+  "saveAsNote": "Save as note",
+  "savedIt": "Saved",
+  "scoreOf": "{a} of {b} right",
+  "@scoreOf": {
+    "placeholders": {
+      "a": {},
+      "b": {}
+    }
+  },
+  "search": "Search",
+  "searchBody": "Finds files, their text, lessons, notes, definitions, formulas and cards.",
+  "searchChats": "Search chats",
+  "searchHint": "Search everything",
+  "seeResult": "See result",
+  "send": "Send",
+  "sessionLength": "Length of a session",
+  "share": "Share",
+  "shareReport": "Share report",
+  "showAnswer": "Show answer",
+  "skChapter": "Chapter summary",
+  "skChart": "Comparison chart",
+  "skConceptMap": "Concept map",
+  "skDefinitions": "Definitions",
+  "skDetailed": "Detailed summary",
+  "skDiagram": "Diagram",
+  "skExam": "Exam summary",
+  "skFlowchart": "Flowchart",
+  "skFormulas": "Formula sheet",
+  "skIllustrated": "Illustrated explanation",
+  "skInfographic": "Infographic",
+  "skMindMap": "Mind map",
+  "skPages": "Page by page",
+  "skQa": "Questions and answers",
+  "skShort": "Short summary",
+  "skTable": "Comparison table",
+  "skTimeline": "Timeline",
+  "small": "Small",
+  "speak": "Speak",
+  "stop": "Stop",
+  "stopListening": "Stop listening",
+  "studiedShare": "Lessons studied",
+  "studio": "Study studio",
+  "studioEmpty": "Nothing made yet",
+  "studioEmptyBody": "Make summaries, maps, cards and questions yourself or from your files.",
+  "studyReminders": "Study reminders",
+  "studyRemindersHint": "Exams, deadlines and revisions",
+  "studyReport": "Study report",
+  "studyTab": "Study",
+  "styleBrief": "Short",
+  "styleDetailed": "Detailed",
+  "styleExam": "Exam-focused",
+  "styleExamples": "With examples",
+  "styleSimple": "Simple",
+  "styleSocratic": "Guides with questions",
+  "styleSteps": "Step by step",
+  "styleVisual": "Visual",
+  "subjectColours": "Subject colours",
+  "subjectProgress": "Lessons finished by subject",
+  "subjects": "Subjects",
+  "summaries": "Summaries",
+  "takePhoto": "Take a photo",
+  "teachingStyle": "Teaching style",
+  "term": "Term",
+  "termsBoth": "Both",
+  "termsEnglish": "English",
+  "termsTranslated": "Translated",
+  "textTab": "Text",
+  "timeLimit": "Time limit",
+  "timeUp": "Time is up",
+  "titleOptional": "Title (optional)",
+  "toneEncouraging": "Encouraging",
+  "toneFormal": "Formal",
+  "toneFriendly": "Friendly",
+  "topLevel": "Top level",
+  "transcribe": "Write out the speech",
+  "translate": "Translate",
+  "translateTo": "Translate to",
+  "trueWord": "True",
+  "tryAgain": "Try again",
+  "typeQuestion": "Type a question",
+  "unanswered": "{n, plural, one{1 question is unanswered.} other{{n} questions are unanswered.}}",
+  "@unanswered": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "useMyNotes": "Use my notes",
+  "useMyNotesHint": "Passages that fit your question are sent along",
+  "value": "Value",
+  "visuals": "Visuals",
+  "voiceLanguage": "Speech language",
+  "weak": "Weak",
+  "weakTopics": "Weak topics",
+  "wereYouRight": "Were you right?",
+  "wish": "Anything special? (optional)",
+  "yourAnswer": "Your answer",
+  "lessonsFinished": "Lessons finished",
+  "suggestTasks": "Suggest study tasks",
+  "suggestTasksRequest": "Suggest study tasks for this document",
+  "aiNotAllowed": "AI is not switched on for this account",
+  "emptyCell": "Empty cell",
+  "importSchedule": "Import my schedule",
+  "importScheduleHint": "Use the timetable you already have",
+  "importIntro": "Bring in the timetable you already have. You check everything before it is added.",
+  "importChooseFile": "Choose a file",
+  "importFileHint": "Excel, CSV or calendar files are read on this device. PDF, Word and pictures are read by AI.",
+  "importPhotoHint": "A photo or screenshot of the timetable is sent to the AI. Hide names or ID numbers first if you don't want to share them.",
+  "importReading": "Reading your schedule…",
+  "importNothing": "No classes found",
+  "importNothingBody": "The app could not recognise a timetable in this file.",
+  "importOldExcel": "This is an old Excel file (.xls). Open it in Excel or Google Sheets, save it as .xlsx and choose it again.",
+  "importTooBig": "This file is larger than 10 MB.",
+  "importUnreadable": "This file can't be read. Use Excel (.xlsx), CSV, a calendar file (.ics), PDF, Word (.docx) or a picture (JPG, PNG).",
+  "importFound": "{n, plural, one{1 entry found} other{{n} entries found}}",
+  "@importFound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importPast": "{n, plural, one{1 entry is over and was left out.} other{{n} entries are over and were left out.}}",
+  "@importPast": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importCheck": "Tap an entry to correct it. Untick what you don't want.",
+  "importSlots": "Some entries have no time. Set the time of one, and all others from the same row get it too.",
+  "importSlotFilled": "{n, plural, one{The time was also set for 1 more entry.} other{The time was also set for {n} more entries.}}",
+  "@importSlotFilled": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importColumns": "Choose columns",
+  "importColumnsHint": "For a sheet with one class per row. Say what each column holds.",
+  "importReadAi": "Read with AI",
+  "importOther": "Choose something else",
+  "importApply": "Read again",
+  "importAddN": "{n, plural, =0{Add} one{Add 1 entry} other{Add {n} entries}}",
+  "@importAddN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importAdded": "{n, plural, one{1 entry added to your schedule} other{{n} entries added to your schedule}}",
+  "@importAdded": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importLeft": "{n, plural, one{1 entry still needs to be completed. Untick it to leave it out.} other{{n} entries still need to be completed. Untick them to leave them out.}}",
+  "@importLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "importKnown": "Already in your schedule",
+  "importGuessedEnd": "The file gives no end time. Check it.",
+  "importEveryOther": "Every two weeks in the file. The app repeats it every week.",
+  "importNoDay": "Choose the day",
+  "importNoTime": "Set the time",
+  "weeklyClass": "Weekly class",
+  "oneTimeTask": "One-time task",
+  "wholeDay": "No fixed time",
+  "clearTime": "Remove the time",
+  "endTime": "End",
+  "classAlarm": "Remind me before classes and busy times",
+  "classLead": "Minutes before",
+  "room": "Room",
+  "entryEdit": "Edit entry",
+  "importSaveFailed": "The entries could not be saved. Nothing was added.",
+  "handoffTitle": "Ask ChatGPT",
+  "handoffStep1": "1. Send the request to ChatGPT. Everything it needs is already written, including the text from your files.",
+  "handoffPicture": "{n, plural, =1{A picture goes with it. If only the picture arrives, paste the request next to it.} other{{n} pictures go with it. If only the pictures arrive, paste the request next to them.}}",
+  "@handoffPicture": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "handoffLong": "This is a long text and ChatGPT may skip parts of it. Fewer pages at a time give better answers.",
+  "handoffSend": "Send to ChatGPT",
+  "handoffCopy": "Copy request",
+  "handoffCopied": "The request is copied. You can also paste it into ChatGPT yourself.",
+  "handoffStep2": "2. When ChatGPT has finished, tap Copy under its answer, come back here and paste it.",
+  "handoffPaste": "Paste answer",
+  "handoffPreparing": "One moment…",
+  "handoffEmpty": "Nothing is copied yet. Copy ChatGPT's answer first.",
+  "handoffStillRequest": "That is still the request. Copy ChatGPT's answer, then paste it here.",
+  "handoffCutOff": "The end of the answer is missing. Ask ChatGPT to send the whole answer again, then copy all of it.",
+  "handoffUnreadable": "This doesn't look like the answer to this request. Copy ChatGPT's whole answer, or ask it to follow the form in the request.",
+  "handoffCantShare": "Sharing didn't work. Copy the request and paste it into ChatGPT yourself.",
+  "handoffCancelled": "Closed without an answer.",
+  "micNone": "This device has no speech recognition. Use the microphone on your keyboard instead.",
+  "handoffWebsite": "Open the ChatGPT website",
+  "handoffWebsiteHint": "No ChatGPT app? The request is copied when the website opens, so just paste it there.",
+  "handoffWebsitePictures": "No ChatGPT app? The request is copied when the website opens. The pictures have to be added there by hand.",
+  "handoffNoBrowser": "No browser could be opened. The request is copied: paste it into ChatGPT yourself.",
+  "huaweiTitle": "Let alarms ring on Huawei",
+  "huaweiBody": "Huawei may close this app in the background and stop its alarms. In Settings, search for \"App launch\", find this app, turn off automatic management and leave all three switches on.",
+  "huaweiDone": "I've done this",
+  "huaweiCantOpen": "Settings could not be opened. Open them yourself.",
+  "openSettings": "Open settings"
+}

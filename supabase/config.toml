@@ -1,0 +1,3 @@
+# Only what this project needs. "supabase functions deploy ai" reads it.
+[functions.ai]
+verify_jwt = true
